@@ -1,0 +1,57 @@
+# Pages CMS configuration for the Quartz v5 blog.
+# Docs: https://pagescms.org/docs/
+settings:
+  content:
+    # Preserve front matter keys that are not described by the fields below.
+    merge: true
+  site:
+    url: https://doudou01050018.github.io
+
+content:
+  # Homepage: content/index.md
+  - name: home
+    label: 首页
+    type: file
+    path: content/index.md
+    site:
+      path: /
+    fields:
+      - name: body
+        type: rich-text
+
+  # Course notes and any future articles: all Markdown under content/ (except index.md).
+  - name: notes
+    label: 文章 / 笔记
+    type: collection
+    path: content
+    subfolders: true
+    exclude:
+      - index.md
+    filename:
+      template: '{year}-{month}-{day}-{primary}.md'
+      field: create
+    fields:
+      - name: title
+        type: string
+      - name: publish
+        type: boolean
+        default: true
+      - name: tags
+        type: string
+        list: true
+      - name: body
+        type: rich-text
+
+# PDFs / images / short videos uploaded from the editor.
+media:
+  input: content/attachments
+  output: /attachments
+  extensions:
+    - pdf
+    - png
+    - jpg
+    - jpeg
+    - webp
+    - gif
+    - svg
+    - mp4
